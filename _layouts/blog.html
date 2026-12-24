@@ -1,9 +1,0 @@
----
-layout: default
-stylesheet: /assets/blog.css
----
-<nav>
-  <a href="{{ '/' | relative_url }}">Home</a>
-  {% if page.layout == 'article' %} / <a href="{{ '/blog/' | relative_url }}">Blog</a>{% endif %}
-</nav>
-{{ content }}
