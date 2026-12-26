@@ -1,0 +1,16 @@
+---
+layout: default
+title: Blog
+---
+<nav><a href="{{ '/' | relative_url }}">Home</a></nav>
+<h1>Blog</h1>
+{% assign articles = site.articles | sort: 'published_on' | reverse %}
+{% for article in articles %}
+  <article>
+    <h2><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></h2>
+    <time datetime="{{ article.published_on }}">{{ article.published_on | date: '%-d %B %Y' }}</time> · {{ article.author | escape }}
+    <p>{{ article.description | escape }}</p>
+  </article>
+{% else %}
+  <p>No articles have been published yet.</p>
+{% endfor %}
