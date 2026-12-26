@@ -1,2 +1,9 @@
 title: MLAI framework sandbox
+url: https://mlai-aus-inc.github.io
+baseurl: /mlai-articles-fixture-jekyll
 exclude: [fixture.json, README.md]
+
+collections:
+  articles:
+    output: true
+    permalink: /blog/:path/

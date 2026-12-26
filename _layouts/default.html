@@ -1,1 +1,25 @@
-<!doctype html><html lang="en"><head><title>{{ site.title }}</title></head><body><main>{{ content }}</main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ page.seo_title | default: page.title | default: site.title | escape }}</title>
+  {% if page.collection == 'articles' or page.url == '/blog/' %}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ '/blog.css' | relative_url }}">
+  {% endif %}
+  {% if page.collection == 'articles' %}
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{{ page.url | absolute_url | escape }}">
+    {% if page.image %}
+      <meta property="og:image" content="{{ page.image | prepend: site.url | escape }}">
+      <meta property="og:image:alt" content="{{ page.image_alt | escape }}">
+    {% endif %}
+  {% endif %}
+</head>
+<body>
+  <main>{{ content }}</main>
+</body>
+</html>
